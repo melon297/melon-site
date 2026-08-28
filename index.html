@@ -182,16 +182,16 @@
     .fw-item { padding:20px 18px; }
   }
 
-  .review-card { max-width:640px; margin:32px auto 0; background:var(--white); border-radius:20px; padding:36px 40px; box-shadow:0 4px 24px rgba(26,61,43,0.07); text-align:left; }
-  .review-stars { color:#f0a500; font-size:1.1rem; letter-spacing:2px; margin-bottom:14px; }
-  .review-quote { color:var(--ink); font-size:1.02rem; line-height:1.6; margin-bottom:18px; }
-  .review-author { font-family:'Space Grotesk', sans-serif; font-weight:700; color:var(--green); font-size:0.95rem; }
-  .review-meta { color:var(--text-muted); font-size:0.82rem; margin-top:2px; }
-  .review-reply { margin-top:20px; padding-top:18px; border-top:1px solid var(--border); display:flex; gap:12px; align-items:flex-start; }
-  .review-reply-mark { width:28px; height:28px; border-radius:50%; background:var(--green); flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-top:2px; }
-  .review-reply-mark img { height:14px; width:auto; }
-  .review-reply-body { font-size:0.9rem; color:var(--text-muted); line-height:1.55; }
-  .review-reply-label { font-family:'Space Grotesk', sans-serif; font-weight:700; color:var(--green); font-size:0.85rem; margin-bottom:3px; }
+  .review-summary { text-align:center; font-family:'Space Grotesk', sans-serif; font-weight:700; color:var(--green); font-size:1.05rem; margin:32px 0 28px; }
+  .review-summary .stars { color:#f0a500; letter-spacing:2px; margin-right:8px; }
+  .review-summary .count { color:var(--text-muted); font-family:'Inter',sans-serif; font-weight:600; font-size:0.85rem; }
+  .review-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:1100px; margin:0 auto; align-items:stretch; }
+  @media (max-width:900px) { .review-grid { grid-template-columns:1fr; max-width:520px; } }
+  .review-card { background:var(--white); border-radius:20px; padding:28px 26px; box-shadow:0 4px 24px rgba(26,61,43,0.07); text-align:left; display:flex; flex-direction:column; }
+  .review-stars { color:#f0a500; font-size:0.95rem; letter-spacing:2px; margin-bottom:12px; }
+  .review-quote { color:var(--ink); font-size:0.92rem; line-height:1.55; margin-bottom:16px; }
+  .review-author { font-family:'Space Grotesk', sans-serif; font-weight:700; color:var(--green); font-size:0.9rem; }
+  .review-meta { color:var(--text-muted); font-size:0.78rem; margin-top:2px; }
 </style>
 </head>
 <body>
@@ -358,21 +358,25 @@
 <section id="reviews">
   <div class="wrap">
     <div class="spine"><span>REVIEWS</span></div>
-    <div class="review-card">
-      <div class="review-stars">★★★★★ <span style="color:var(--text-muted); font-size:0.62em; letter-spacing:0; font-family:'Inter',sans-serif; font-weight:600;">5.0 · 15 Google reviews</span></div>
-      <div class="review-quote">"An excellent program for supporting small businesses. Odell is a wonderful person with a true vocation for serving those who need help to get ahead and fulfill their dreams."</div>
-      <div class="review-author">Francisco Gordillo</div>
-      <div class="review-meta">Google review · Local Guide</div>
-      <div class="review-reply">
-        <div class="review-reply-mark">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none">
-            <path d="M2.5 12.5C2.5 6.7 7.2 2 13 2c4.9 0 9.1 3.4 10.2 8.1.3 1.2-.6 2.4-1.9 2.4H4.4c-1 0-1.9-.9-1.9-2z" fill="#f8f5ef" stroke="#f8f5ef" stroke-width="1.6"/>
-          </svg>
-        </div>
-        <div class="review-reply-body">
-          <div class="review-reply-label">Melon 29:7 SE Michigan (Owner)</div>
-          Thank you Francisco... loving forward to trying some of the coffee. I appreciate you allowing me to be part of the story.
-        </div>
+    <div class="review-summary"><span class="stars">★★★★★</span>5.0 <span class="count">· 15 Google reviews</span></div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"An excellent program for supporting small businesses. Odell is a wonderful person with a true vocation for serving those who need help to get ahead and fulfill their dreams."</div>
+        <div class="review-author">Francisco Gordillo</div>
+        <div class="review-meta">Google review · Local Guide</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"Working with Mr. Odell Palacio has been phenomenal. He has given me direction and resources to help my business grow as well as tips for establishing professional development."</div>
+        <div class="review-author">J. Shanell</div>
+        <div class="review-meta">Google review</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"Estoy muy agradecida con Odel, es fue la persona que me ayudo, y me impulso a poner mi compañia de pintura. Y a como poder manejar mi negocio, me enseño muchas cosas mas, estoy muy agradecida con el, gracias a Dios y a el. Hoy puedo decir que mi compañía Dios resultados. Que Dios te bendiga odel. Eres un gran ser humano."</div>
+        <div class="review-author">Leslie Castillo</div>
+        <div class="review-meta">Google review</div>
       </div>
     </div>
   </div>
