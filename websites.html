@@ -47,9 +47,8 @@
   .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
 
   /* PERFORATED SPINE — signature divider */
-  .spine { display:flex; align-items:center; gap:10px; color:var(--ink-faint); }
-  .spine::before, .spine::after { content:""; flex:1; height:0; border-top:2px dashed var(--ink-faint); }
-  .spine span { font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.22em; font-weight:600; }
+  .spine { display:flex; align-items:center; gap:10px; }
+  .spine span { font-family:'Inter', sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--coral); }
 
   /* NAV */
   nav { position:sticky; top:0; z-index:50; background:rgba(248,245,239,0.75); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:14px 32px; }
@@ -334,5 +333,25 @@
   </div>
 </footer>
 
+
+<button id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed; bottom:24px; right:24px; width:48px; height:48px; border-radius:50%; background:var(--green); color:var(--cream); border:none; font-size:1.2rem; display:none; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.25); z-index:999; cursor:pointer;">&#8593;</button>
+<style>
+@media (max-width: 720px) {
+  #backToTop.show { display:flex; }
+}
+</style>
+<script>
+(function() {
+  var btn = document.getElementById('backToTop');
+  if (!btn) return;
+  window.addEventListener('scroll', function() {
+    if (window.matchMedia('(max-width: 720px)').matches && window.scrollY > 400) {
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  });
+})();
+</script>
 </body>
 </html>

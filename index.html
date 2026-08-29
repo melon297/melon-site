@@ -47,9 +47,8 @@
   .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
 
   /* PERFORATED SPINE — signature divider */
-  .spine { display:flex; align-items:center; gap:10px; color:var(--ink-faint); }
-  .spine::before, .spine::after { content:""; flex:1; height:0; border-top:2px dashed var(--ink-faint); }
-  .spine span { font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.22em; font-weight:600; }
+  .spine { display:flex; align-items:center; gap:10px; }
+  .spine span { font-family:'Inter', sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--coral); }
 
   /* NAV */
   nav { position:sticky; top:0; z-index:50; background:rgba(248,245,239,0.75); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:14px 32px; }
@@ -137,8 +136,7 @@
   .partner-band { background:var(--green); color:var(--cream); }
   .partner-band .section-head h2, .partner-band .section-head p { color:var(--cream); }
   .partner-band .section-head p { color:rgba(248,245,239,0.82); }
-  .partner-band .spine::before, .partner-band .spine::after { border-top-color:rgba(248,245,239,0.4); }
-  .partner-band .spine span { color:rgba(248,245,239,0.75); }
+  .partner-band .spine span { color:var(--coral-light); }
   .kpi-card { background:rgba(248,245,239,0.06); border:1px solid rgba(248,245,239,0.22); padding:30px; display:grid; grid-template-columns:1fr 1.6fr; gap:30px; align-items:center; }
   .kpi-card .kpi-name { font-family:'IBM Plex Mono', monospace; font-size:0.7rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--coral-light); margin-bottom:8px; }
   .kpi-card h3 { color:var(--cream); font-size:1.4rem; margin-bottom:10px; }
@@ -203,7 +201,7 @@
       <li><a href="#partnerships">Partnerships</a></li>
       <li><a href="websites.html">Websites</a></li>
       <li><a href="#area">Service Area</a></li>
-      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+      <li><a href="#contact" class="nav-cta">Partner With Us</a></li>
     </ul>
   </div>
 </nav>
@@ -230,7 +228,7 @@
   <div class="wrap">
     <div class="s-item"><span class="dot"></span>Hablamos Español</div>
     <div class="s-item"><span class="dot"></span>Downriver &amp; Romulus Headquarter</div>
-    <div class="s-item"><span class="dot"></span>Need a site too? <a href="websites.html" style="color:inherit; text-decoration:underline;">We can help →</a></div>
+    <div class="s-item"><span class="dot"></span>Small business site? <a href="websites.html" style="color:inherit; text-decoration:underline;">We can help →</a></div>
   </div>
 </div>
 
@@ -253,7 +251,7 @@
 
 <section id="area">
   <div class="wrap">
-    <div class="spine"><span>SERVICE AREA</span></div>
+    <div class="spine"><span>WHERE WE WORK</span></div>
     <div class="area-copy" style="margin-top:32px;">
       <h2 style="font-size:clamp(2rem,3.6vw,2.8rem); line-height:1.02; margin-bottom:16px;">Headquartered in Downriver &amp; Romulus.</h2>
       <p style="color:var(--text-muted); font-size:1.02rem;">Melon is based here — and we reach residents and small businesses across Southeast Michigan. Downriver and Romulus are full of people who could use the programs organizations already have, if only they could find them. That's the gap we close.</p>
@@ -353,5 +351,25 @@
   </div>
 </footer>
 
+
+<button id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed; bottom:24px; right:24px; width:48px; height:48px; border-radius:50%; background:var(--green); color:var(--cream); border:none; font-size:1.2rem; display:none; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.25); z-index:999; cursor:pointer;">&#8593;</button>
+<style>
+@media (max-width: 720px) {
+  #backToTop.show { display:flex; }
+}
+</style>
+<script>
+(function() {
+  var btn = document.getElementById('backToTop');
+  if (!btn) return;
+  window.addEventListener('scroll', function() {
+    if (window.matchMedia('(max-width: 720px)').matches && window.scrollY > 400) {
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  });
+})();
+</script>
 </body>
 </html>
