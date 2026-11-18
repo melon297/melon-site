@@ -269,7 +269,7 @@
       </div>
     </div>
     <div style="text-align:center; margin:36px 0 28px;">
-      <div id="statCount" data-target="50" style="font-family:'Bebas Neue', sans-serif; font-size:clamp(3rem, 8vw, 4.5rem); line-height:1; color:var(--cream);">0</div>
+      <div id="statCount" data-target="75" data-suffix="+" style="font-family:'Bebas Neue', sans-serif; font-size:clamp(3rem, 8vw, 4.5rem); line-height:1; color:var(--cream);">0</div>
       <div style="font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(248,245,239,0.75); margin-top:4px;">small businesses connected to partner training and resources so far</div>
       <div style="font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(248,245,239,0.6); margin-top:10px;">15 five-star participant reviews</div>
     </div>
@@ -413,6 +413,7 @@
   var el = document.getElementById('statCount');
   if (!el) return;
   var target = parseInt(el.getAttribute('data-target'), 10) || 0;
+  var suffix = el.getAttribute('data-suffix') || '';
   var animated = false;
 
   function countUp() {
@@ -428,7 +429,7 @@
       if (progress < 1) {
         requestAnimationFrame(step);
       } else {
-        el.textContent = target;
+        el.textContent = target + suffix;
       }
     }
     requestAnimationFrame(step);
