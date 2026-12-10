@@ -569,8 +569,10 @@
       document.getElementById('rmThanks').style.display = 'block';
       if (typeof gtag === 'function') gtag('event', 'generate_lead', { method: 'resource_map', lead_source: leadSource(), need: f.need.value, language: lang });
     }
+    var debugLog = [];
     function failed() {
       btn.disabled = false; showError(t('err_send'));
+      if (/[?&]debug=1/.test(location.search)) { err.textContent += ' [debug] ' + debugLog.join(' | '); }
       document.getElementById('rmThanks').style.display = 'block';
     }
     var formId = HS.forms[lang] || HS.forms.en;
@@ -584,10 +586,10 @@
       }).then(function(r) {
         if (r.ok) return done();
         r.text().then(function(x) {
-          console.error('HubSpot (' + hosts[i] + '):', r.status, x);
+          console.error('HubSpot (' + hosts[i] + '):', r.status, x); debugLog.push(hosts[i].replace('https://','') + ' ' + r.status + ' ' + x.slice(0, 400));
           if ((r.status === 404 || r.status === 403) && i + 1 < hosts.length) send(i + 1); else failed();
         });
-      }).catch(function() { if (i + 1 < hosts.length) send(i + 1); else failed(); });
+      }).catch(function(e) { debugLog.push(hosts[i].replace('https://','') + ' network: ' + e); if (i + 1 < hosts.length) send(i + 1); else failed(); });
     }
     send(0);
   });
